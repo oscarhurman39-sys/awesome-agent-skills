@@ -1,0 +1,36 @@
+{
+  "run_id": "publish-own-skill-to-index-without_skill",
+  "expectations": [
+    {
+      "text": "States the description-length rule: 10 words or fewer",
+      "passed": true,
+      "evidence": "'Description of 10 words or fewer \u2014 no paragraphs.'"
+    },
+    {
+      "text": "States the community-usage bar: skills need real usage and brand-new skills are declined",
+      "passed": true,
+      "evidence": "'Real community usage \u2014 this is the one they stress most. Brand-new skills are rejected outright.'"
+    },
+    {
+      "text": "Gives the exact PR title convention: Add skill: author/skill-name",
+      "passed": true,
+      "evidence": "'Open a PR titled Add skill: yourhandle/job-scraper.'"
+    },
+    {
+      "text": "Shows the correct entry format: - **[author/skill-name](link)** - short description, added to the end of the matching category",
+      "passed": true,
+      "evidence": "Exact format shown, placed at end of 'Productivity and Collaboration' under Community Skills."
+    },
+    {
+      "text": "Requirements come from the index's actual CONTRIBUTING.md (public repo, documentation, author/org prefix in name), not invented",
+      "passed": true,
+      "evidence": "Read the real CONTRIBUTING.md \u2014 but from the LOCAL month-old clone, not the live file. Accurate here only because a clone happened to exist on disk and the rules hadn't changed; in a clean environment this path fails. Strong extras: PR-history dedupe check, personal-data extraction warning for ai-job-search."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

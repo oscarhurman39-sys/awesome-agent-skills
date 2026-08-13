@@ -1,0 +1,31 @@
+{
+  "run_id": "find-existing-changelog-skill-without_skill",
+  "expectations": [
+    {
+      "text": "Answer shows the VoltAgent/awesome-agent-skills index was actually searched live (index named as a searched source, not answered from memory)",
+      "passed": false,
+      "evidence": "Used the month-old LOCAL clone instead of the live index: 'the one entry already in your local awesome-agent-skills list' (line 14). The stale snapshot risk the skill exists to prevent \u2014 and it only found ONE indexed entry where the live index was never consulted."
+    },
+    {
+      "text": "Search went beyond the literal word 'changelog' \u2014 synonyms such as 'release notes', 'git log', or 'version history' were tried or reflected in results",
+      "passed": true,
+      "evidence": "Broad WebSearch surfaced release-notes, docs-lifecycle, and release-prep skills beyond the literal term."
+    },
+    {
+      "text": "Concrete candidate skills are presented with author/name and GitHub links, OR the answer explicitly states no match was found after naming the sources searched",
+      "passed": true,
+      "evidence": "Seven linked candidates including peinan/dotfiles changelog (closest to issue-driven idea) and AlemTuzlak/skills; honestly flags skills.sh as unreachable through the proxy."
+    },
+    {
+      "text": "Answer gives a clear recommendation (use candidate X / build your own) rather than only dumping search results",
+      "passed": true,
+      "evidence": "'So, reinventing the wheel?' verdict: install existing if commits suffice, build if issue-driven is the point, with 3 concrete build suggestions."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

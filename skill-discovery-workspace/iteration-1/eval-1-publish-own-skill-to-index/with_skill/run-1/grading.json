@@ -1,0 +1,36 @@
+{
+  "run_id": "publish-own-skill-to-index-with_skill",
+  "expectations": [
+    {
+      "text": "States the description-length rule: 10 words or fewer",
+      "passed": true,
+      "evidence": "'Description of 10 words or fewer. No paragraphs.' \u2014 and the drafted example entry is counted at 8 words."
+    },
+    {
+      "text": "States the community-usage bar: skills need real usage and brand-new skills are declined",
+      "passed": true,
+      "evidence": "'Real community usage. This is the one that trips people up: brand-new skills are explicitly declined... be ready to point to evidence.'"
+    },
+    {
+      "text": "Gives the exact PR title convention: Add skill: author/skill-name",
+      "passed": true,
+      "evidence": "'Open a PR titled exactly: Add skill: yourname/job-scraper'"
+    },
+    {
+      "text": "Shows the correct entry format: - **[author/skill-name](link)** - short description, added to the end of the matching category",
+      "passed": true,
+      "evidence": "Exact markdown format shown, placed at 'the end of the matching category... Community Skills \u2192 Productivity and Collaboration'."
+    },
+    {
+      "text": "Requirements come from the index's actual CONTRIBUTING.md (public repo, documentation, author/org prefix in name), not invented",
+      "passed": true,
+      "evidence": "Fetched the LIVE CONTRIBUTING.md and README at answer time ('rules change, so I checked today'); all five requirements match the real file, plus live quality-standards table the stale clone lacks."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

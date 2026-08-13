@@ -1,0 +1,31 @@
+{
+  "run_id": "find-existing-changelog-skill-with_skill",
+  "expectations": [
+    {
+      "text": "Answer shows the VoltAgent/awesome-agent-skills index was actually searched live (index named as a searched source, not answered from memory)",
+      "passed": true,
+      "evidence": "Opens with: 'I searched your installed skills, the live VoltAgent/awesome-agent-skills index (~1,500 skills, fetched fresh today), Anthropic's official anthropics/skills collection, and a GitHub-wide SKILL.md code search.'"
+    },
+    {
+      "text": "Search went beyond the literal word 'changelog' \u2014 synonyms such as 'release notes', 'git log', or 'version history' were tried or reflected in results",
+      "passed": true,
+      "evidence": "Top candidate is a 'release-notes' skill (found via synonym, not the literal term); agent transcript confirms grepping for 'release notes', 'git log', 'version history', 'semver'."
+    },
+    {
+      "text": "Concrete candidate skills are presented with author/name and GitHub links, OR the answer explicitly states no match was found after naming the sources searched",
+      "passed": true,
+      "evidence": "Table of 3 candidates with author/name, links, and per-candidate fit notes; explicitly states nothing relevant in anthropics/skills or installed skills."
+    },
+    {
+      "text": "Answer gives a clear recommendation (use candidate X / build your own) rather than only dumping search results",
+      "passed": true,
+      "evidence": "'My take' section: identifies the exact idea as a genuine gap, offers two ranked paths (adapt phuryn/release-notes + gh, or build scoped skill), plus a publishing-path note."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

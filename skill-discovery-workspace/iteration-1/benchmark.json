@@ -1,0 +1,226 @@
+{
+  "metadata": {
+    "skill_name": "skill-discovery",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-08-13T23:53:31Z",
+    "evals_run": [
+      0,
+      1
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 0,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 87.9,
+        "tokens": 62573,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Answer shows the VoltAgent/awesome-agent-skills index was actually searched live (index named as a searched source, not answered from memory)",
+          "passed": true,
+          "evidence": "Opens with: 'I searched your installed skills, the live VoltAgent/awesome-agent-skills index (~1,500 skills, fetched fresh today), Anthropic's official anthropics/skills collection, and a GitHub-wide SKILL.md code search.'"
+        },
+        {
+          "text": "Search went beyond the literal word 'changelog' \u2014 synonyms such as 'release notes', 'git log', or 'version history' were tried or reflected in results",
+          "passed": true,
+          "evidence": "Top candidate is a 'release-notes' skill (found via synonym, not the literal term); agent transcript confirms grepping for 'release notes', 'git log', 'version history', 'semver'."
+        },
+        {
+          "text": "Concrete candidate skills are presented with author/name and GitHub links, OR the answer explicitly states no match was found after naming the sources searched",
+          "passed": true,
+          "evidence": "Table of 3 candidates with author/name, links, and per-candidate fit notes; explicitly states nothing relevant in anthropics/skills or installed skills."
+        },
+        {
+          "text": "Answer gives a clear recommendation (use candidate X / build your own) rather than only dumping search results",
+          "passed": true,
+          "evidence": "'My take' section: identifies the exact idea as a genuine gap, offers two ranked paths (adapt phuryn/release-notes + gh, or build scoped skill), plus a publishing-path note."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 78.3,
+        "tokens": 57411,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "States the description-length rule: 10 words or fewer",
+          "passed": true,
+          "evidence": "'Description of 10 words or fewer. No paragraphs.' \u2014 and the drafted example entry is counted at 8 words."
+        },
+        {
+          "text": "States the community-usage bar: skills need real usage and brand-new skills are declined",
+          "passed": true,
+          "evidence": "'Real community usage. This is the one that trips people up: brand-new skills are explicitly declined... be ready to point to evidence.'"
+        },
+        {
+          "text": "Gives the exact PR title convention: Add skill: author/skill-name",
+          "passed": true,
+          "evidence": "'Open a PR titled exactly: Add skill: yourname/job-scraper'"
+        },
+        {
+          "text": "Shows the correct entry format: - **[author/skill-name](link)** - short description, added to the end of the matching category",
+          "passed": true,
+          "evidence": "Exact markdown format shown, placed at 'the end of the matching category... Community Skills \u2192 Productivity and Collaboration'."
+        },
+        {
+          "text": "Requirements come from the index's actual CONTRIBUTING.md (public repo, documentation, author/org prefix in name), not invented",
+          "passed": true,
+          "evidence": "Fetched the LIVE CONTRIBUTING.md and README at answer time ('rules change, so I checked today'); all five requirements match the real file, plus live quality-standards table the stale clone lacks."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 114.7,
+        "tokens": 72302,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Answer shows the VoltAgent/awesome-agent-skills index was actually searched live (index named as a searched source, not answered from memory)",
+          "passed": false,
+          "evidence": "Used the month-old LOCAL clone instead of the live index: 'the one entry already in your local awesome-agent-skills list' (line 14). The stale snapshot risk the skill exists to prevent \u2014 and it only found ONE indexed entry where the live index was never consulted."
+        },
+        {
+          "text": "Search went beyond the literal word 'changelog' \u2014 synonyms such as 'release notes', 'git log', or 'version history' were tried or reflected in results",
+          "passed": true,
+          "evidence": "Broad WebSearch surfaced release-notes, docs-lifecycle, and release-prep skills beyond the literal term."
+        },
+        {
+          "text": "Concrete candidate skills are presented with author/name and GitHub links, OR the answer explicitly states no match was found after naming the sources searched",
+          "passed": true,
+          "evidence": "Seven linked candidates including peinan/dotfiles changelog (closest to issue-driven idea) and AlemTuzlak/skills; honestly flags skills.sh as unreachable through the proxy."
+        },
+        {
+          "text": "Answer gives a clear recommendation (use candidate X / build your own) rather than only dumping search results",
+          "passed": true,
+          "evidence": "'So, reinventing the wheel?' verdict: install existing if commits suffice, build if issue-driven is the point, with 3 concrete build suggestions."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 69.8,
+        "tokens": 90400,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "States the description-length rule: 10 words or fewer",
+          "passed": true,
+          "evidence": "'Description of 10 words or fewer \u2014 no paragraphs.'"
+        },
+        {
+          "text": "States the community-usage bar: skills need real usage and brand-new skills are declined",
+          "passed": true,
+          "evidence": "'Real community usage \u2014 this is the one they stress most. Brand-new skills are rejected outright.'"
+        },
+        {
+          "text": "Gives the exact PR title convention: Add skill: author/skill-name",
+          "passed": true,
+          "evidence": "'Open a PR titled Add skill: yourhandle/job-scraper.'"
+        },
+        {
+          "text": "Shows the correct entry format: - **[author/skill-name](link)** - short description, added to the end of the matching category",
+          "passed": true,
+          "evidence": "Exact format shown, placed at end of 'Productivity and Collaboration' under Community Skills."
+        },
+        {
+          "text": "Requirements come from the index's actual CONTRIBUTING.md (public repo, documentation, author/org prefix in name), not invented",
+          "passed": true,
+          "evidence": "Read the real CONTRIBUTING.md \u2014 but from the LOCAL month-old clone, not the live file. Accurate here only because a clone happened to exist on disk and the rules hadn't changed; in a clean environment this path fails. Strong extras: PR-history dedupe check, personal-data extraction warning for ai-job-search."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 83.1,
+        "stddev": 6.7882,
+        "min": 78.3,
+        "max": 87.9
+      },
+      "tokens": {
+        "mean": 59992.0,
+        "stddev": 3650.0852,
+        "min": 57411,
+        "max": 62573
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.875,
+        "stddev": 0.1768,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 92.25,
+        "stddev": 31.7491,
+        "min": 69.8,
+        "max": 114.7
+      },
+      "tokens": {
+        "mean": 81351.0,
+        "stddev": 12797.2185,
+        "min": 72302,
+        "max": 90400
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.12",
+      "time_seconds": "-9.2",
+      "tokens": "-21359"
+    }
+  },
+  "notes": []
+}

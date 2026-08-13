@@ -1,0 +1,19 @@
+{
+  "skill_name": "skill-discovery",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "find-existing-changelog-skill",
+      "prompt": "im about to write a claude skill that turns github issues into changelogs but i feel like someone mustve done this already - can you check if theres an existing agent skill for changelog generation before i reinvent the wheel?",
+      "expected_output": "Searches the live VoltAgent/awesome-agent-skills index (fetched at request time, not from memory), tries synonyms (release notes, git log), presents any matching candidates in a short table with links and a fit note, and only claims 'nothing exists' after an actual live search.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "eval_name": "publish-own-skill-to-index",
+      "prompt": "my job-scraper skill has been getting some real users lately. how do i get it listed on that awesome agent skills index? what are the requirements and whats the process",
+      "expected_output": "States the real submission requirements from the live CONTRIBUTING.md (public repo with docs, author/name prefix, description of 10 words or fewer, real community usage required), the entry format, where in the README to add it, and the exact PR title convention 'Add skill: author/skill-name'.",
+      "files": []
+    }
+  ]
+}

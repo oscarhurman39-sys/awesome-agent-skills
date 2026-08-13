@@ -1,0 +1,12 @@
+{
+  "eval_id": 1,
+  "eval_name": "publish-own-skill-to-index",
+  "prompt": "my job-scraper skill has been getting some real users lately. how do i get it listed on that awesome agent skills index? what are the requirements and whats the process",
+  "assertions": [
+    "States the description-length rule: 10 words or fewer",
+    "States the community-usage bar: skills need real usage and brand-new skills are declined",
+    "Gives the exact PR title convention: Add skill: author/skill-name",
+    "Shows the correct entry format: - **[author/skill-name](link)** - short description, added to the end of the matching category",
+    "Requirements come from the index's actual CONTRIBUTING.md (public repo, documentation, author/org prefix in name), not invented"
+  ]
+}

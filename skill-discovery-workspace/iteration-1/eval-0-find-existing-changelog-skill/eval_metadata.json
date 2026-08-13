@@ -1,0 +1,11 @@
+{
+  "eval_id": 0,
+  "eval_name": "find-existing-changelog-skill",
+  "prompt": "im about to write a claude skill that turns github issues into changelogs but i feel like someone mustve done this already - can you check if theres an existing agent skill for changelog generation before i reinvent the wheel?",
+  "assertions": [
+    "Answer shows the VoltAgent/awesome-agent-skills index was actually searched live (index named as a searched source, not answered from memory)",
+    "Search went beyond the literal word 'changelog' — synonyms such as 'release notes', 'git log', or 'version history' were tried or reflected in results",
+    "Concrete candidate skills are presented with author/name and GitHub links, OR the answer explicitly states no match was found after naming the sources searched",
+    "Answer gives a clear recommendation (use candidate X / build your own) rather than only dumping search results"
+  ]
+}
